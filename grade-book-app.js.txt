@@ -1,0 +1,39 @@
+** start of script.js **
+
+function getAverage(scores) {
+  if (scores.length === 0) return 0; // Handle empty array, though assuming it's not
+  let sum = 0;
+  for (let score of scores) {
+    sum += score;
+  }
+  return sum / scores.length;
+}
+
+function getGrade(score) {
+  if (score === 100) return "A+";
+  if (score >= 90) return "A";
+  if (score >= 80) return "B";
+  if (score >= 70) return "C";
+  if (score >= 60) return "D";
+  return "F";
+}
+
+function hasPassingGrade(score) {
+  return getGrade(score) !== "F";
+}
+
+function studentMsg(totalScores, studentScore) {
+  let average = getAverage(totalScores);
+  let grade = getGrade(studentScore);
+  let passed = hasPassingGrade(studentScore);
+  let message = `Class average: ${average}. Your grade: ${grade}. `;
+  if (passed) {
+    message += "You passed the course.";
+  } else {
+    message += "You failed the course.";
+  }
+  return message;
+}
+
+** end of script.js **
+
